@@ -21,17 +21,17 @@ class Settings_Manager:
         return self.db.fetch_all("SELECT * FROM settings")
 
     def change_shop_name(self, new_name):
-        query = "UPDATE settings  WHERE name = ? SET value = ?"
-        self.db.execute(query, ("shop_name", new_name))
+        query = "UPDATE settings SET value = ? WHERE name = ?"
+        self.db.execute(query, (new_name, "shop_name"))
         
     def change_shop_address(self, new_address):
-        query = "UPDATE settings  WHERE name = ? SET value = ?"
-        self.db.execute(query, ("shop_address", new_address))
+        query = "UPDATE settings SET value = ? WHERE name = ?"
+        self.db.execute(query, (new_address, "shop_address"))
         
     def change_shop_contact(self, new_contact):
-        query = "UPDATE settings  WHERE name = ? SET value = ?"
-        self.db.execute(query, ("shop_contact", new_contact))
+        query = "UPDATE settings SET value = ? WHERE name = ?"
+        self.db.execute(query, (new_contact, "shop_contact"))
 
     def change_shop_slogan(self, new_slogan):
-        query = "UPDATE settings  WHERE name = ? SET value = ?"
-        self.db.execute(query, ("shop_slogan", new_slogan))
+        query = "UPDATE settings SET value = ? WHERE name = ?"
+        self.db.execute(query, (new_slogan, "shop_slogan"))

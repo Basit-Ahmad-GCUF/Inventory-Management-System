@@ -35,8 +35,10 @@ class Inventory_Page(QWidget):
         
         self.search_bar = QLineEdit()
         self.Add_button = QPushButton("Add Item")
+        self.Add_button.setProperty("role", "primary")
         self.Modify_button = QPushButton("Modify Item")
         self.Delete_button = QPushButton("Delete Item")
+        self.Delete_button.setProperty("role", "danger")
         
         self.search_bar.setPlaceholderText("Search Inventory")
         

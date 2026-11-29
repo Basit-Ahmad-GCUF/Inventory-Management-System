@@ -14,7 +14,7 @@ if __name__ == "__main__":
     
     app = QApplication([])
     
-    with open("gui/grey_theme.qss", "r", encoding="utf-8") as f:
+    with open("gui/Modern_dark_theme.qss", "r", encoding="utf-8") as f:
         app.setStyleSheet(f.read())
     
     window = MainWindow(inventory, billing_manager, settings_manager)

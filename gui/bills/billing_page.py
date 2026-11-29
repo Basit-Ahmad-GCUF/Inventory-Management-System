@@ -63,7 +63,8 @@ class Billing_Window(QWidget):
         self.Get_discount_on_bill.setMaximum(100.00)
         self.Get_discount_on_bill.setEnabled(False)
         
-        self.seperating_line = QLabel("───────────────────────────────────────────")
+        self.seperating_line = QLabel("")
+        self.seperating_line.setObjectName("dividerLine")
         
         self.Get_Cutomer_name_label = QLabel("Customer Name:")
                 
@@ -109,6 +110,7 @@ class Billing_Window(QWidget):
         self.qty_input.setMaximum(99999)
         
         self.add_button = QPushButton("Add to Bill")
+        self.add_button.setProperty("role", "primary")
         self.add_button.setDefault(True)
         self.add_button.setEnabled(False)
         self.delete_button = QPushButton("Remove")
@@ -139,13 +141,15 @@ class Billing_Window(QWidget):
         self.bottom_bar = QHBoxLayout()
 
         self.clear_btn = QPushButton("Clear (F1)")
+        self.clear_btn.setProperty("role", "danger")
         self.save_btn = QPushButton("Save and New (F2)")
+        self.save_btn.setProperty("role", "success")
 
         # Totals labels
         self.total_label = QLabel("Total: 0.00")
-        self.total_label.setStyleSheet("color: blue; font-weight: bold;")
+        self.total_label.setObjectName("totalHighlight")
         self.discount_label = QLabel("After Discount: 0.00")
-        self.discount_label.setStyleSheet("color: green; font-weight: bold;")
+        self.discount_label.setObjectName("discountHighlight")
 
         self.bottom_bar.addWidget(self.clear_btn)
         self.bottom_bar.addWidget(self.save_btn)

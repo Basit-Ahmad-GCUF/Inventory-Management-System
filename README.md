@@ -12,10 +12,12 @@ A Python-based Inventory and Billing Management System with a GUI built using Py
 ## 🛠️ Completed Features
 
 - 📋 **Inventory Management** — Add, Edit, Delete, Search items ✔️
-- 🧾 **Billing System** — Generate (Still Under Development) ✔️
+- 🧾 **Billing System** — Generation, View, Printing (Still Under Development) ✔️
+- 📊 **Reports** — Daily, Weekly, Monthly Reports ✔️
 
 ## 🛠️ Tech Stack
-- Language : **Python 🐍**
+- Language : **Python**
+- Graph/Mapping : **Matplotlib**
 - GUI Library : **PyQt6**
 - Database : **SQLite3**
 
@@ -28,7 +30,7 @@ Inventory Management/
 │     └── bills.py
 ├── data/
 │     ├── datamanager.py
-│     └── (inventory.db)
+│     └── (inventory.db) <-- Now Generated in Root Directories.
 ├── gui/
 │     ├── inventory/
 │     │      ├── add_item_dialog.py
@@ -40,9 +42,14 @@ Inventory Management/
 │     │      └── loginwindow.py
 │     ├── reports
 │     │      └── reportwindow.py
-│     └── mainwindow.py
+│     ├── settings
+│     │      └── settings_page.py
+│     ├── mainwindow.py
+│     └── theme.qss
 ├── inventory/
 │     └── inventory.py
+├── settings/
+│     └── setting.py
 ├── users/
 │     ├── authenticate.py
 │     ├── controller.py
@@ -52,7 +59,7 @@ Inventory Management/
 ```
 ## ▶️ Video
 
-[Watch Demo on LinkedIn](https://lnkd.in/defc7V4D)
+[Watch Short Video on LinkedIn](https://lnkd.in/defc7V4D)
 
 ## 🖼️ Image
 
