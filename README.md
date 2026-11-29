@@ -63,9 +63,9 @@ Inventory Management/
 
 ## 🖼️ Image
 
-<img width="1920" height="996" alt="Screenshot (41)" src="https://github.com/user-attachments/assets/a626cd6c-e6c7-4a1f-974e-72083e27af2c" />
-<img width="1919" height="1003" alt="image" src="https://github.com/user-attachments/assets/7aba7fd9-f10c-4162-b1ff-b4b20a7d3624" />
-<img width="959" height="503" alt="image" src="https://github.com/user-attachments/assets/f48de373-849e-4a01-9b2c-aa1def254d49" />
+<img width="959" height="481" alt="image" src="https://github.com/user-attachments/assets/367bf624-641c-4ae1-8b23-c10b6de13123" />
+<img width="945" height="483" alt="image" src="https://github.com/user-attachments/assets/c3aa10ca-9a9d-4d7e-88dc-8dd1ad4457c3" />
+<img width="959" height="481" alt="image" src="https://github.com/user-attachments/assets/8fd34579-0215-42e0-8787-7797945cae19" />
 
 ## ▶️ How to Run
 ```bash
