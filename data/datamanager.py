@@ -6,7 +6,10 @@ class Data_Manager:
     def __init__(self):
         db_name = "Inventory.db"
         # Store database file in the same folder as datamanager.py
-        self.db_path = Path(__file__).parent / db_name
+        self.db_path = Path.home() / "Documents" / "StockFlow" /db_name
+        
+        if not self.db_path.parent.exists():
+            self.db_path.parent.mkdir(parents=True, exist_ok=True)
         
         # Connect to SQLite database
         self.connection = sqlite3.connect(str(self.db_path))
@@ -67,7 +70,7 @@ class Data_Manager:
         
         self.cursor.execute("""
                             CREATE TABLE IF NOT EXISTS settings (
-                                name TEXT PRIMARY KEY,
+                                name TEXT UNIQUE PRIMARY KEY,
                                 value TEXT NOT NULL
                             )
                             """)

@@ -44,7 +44,7 @@ class Report_Window(QWidget):
         main_layout = QGridLayout(self)
         
         self.title_label = QLabel("Reports")
-        self.title_label.setStyleSheet("font-weight: bold; font-size: 24px;")
+        self.title_label.setObjectName("pageTitle")
         
         self.daily_button = QPushButton("Daily")
         self.weekly_button = QPushButton("Weekly")
@@ -91,13 +91,13 @@ class Report_Window(QWidget):
 
     def get_daily_report(self) -> None:
         # Get previous day's report for comparison
-        prev_Total_Revenue = self.bill_controller.get_revenue_between_dates(str(date.today() - timedelta(days=1)), str(date.today() - timedelta(days=1)))
-        prev_Total_Bills = self.bill_controller.count_bills_between_dates(str(date.today() - timedelta(days=1)), str(date.today() - timedelta(days=1)))
+        prev_Total_Revenue = self.bill_controller.get_revenue_between_dates(str(date.today() - timedelta(days=1)), str(date.today() - timedelta(days=1))) or 0
+        prev_Total_Bills = self.bill_controller.count_bills_between_dates(str(date.today() - timedelta(days=1)), str(date.today() - timedelta(days=1))) or 0
         prev_Average_Sales = prev_Total_Revenue / prev_Total_Bills if prev_Total_Bills > 0 else 0
         
         # Get current day's report
-        Total_Revenue = self.bill_controller.get_revenue_between_dates(str(date.today()), str(date.today()))
-        Total_Bills = self.bill_controller.count_bills_between_dates(str(date.today()), str(date.today()))
+        Total_Revenue = self.bill_controller.get_revenue_between_dates(str(date.today()), str(date.today())) or 0
+        Total_Bills = self.bill_controller.count_bills_between_dates(str(date.today()), str(date.today())) or 0
         Top_Sellers = self.bill_controller.get_daily_top_items(str(date.today()))
         Average_Sales = Total_Revenue / Total_Bills if Total_Bills > 0 else 0 
         
@@ -111,8 +111,8 @@ class Report_Window(QWidget):
     
     def get_weekly_report(self):
         # Get previous Week's report for comparison
-        prev_Total_Revenue = self.bill_controller.get_revenue_between_dates(str(date.today() - timedelta(days=7)), str(date.today() - timedelta(days=14)))
-        prev_Total_Bills = self.bill_controller.count_bills_between_dates(str(date.today() - timedelta(days=7)), str(date.today() - timedelta(days=14)))
+        prev_Total_Revenue = self.bill_controller.get_revenue_between_dates(str(date.today() - timedelta(days=7)), str(date.today() - timedelta(days=14))) or 0
+        prev_Total_Bills = self.bill_controller.count_bills_between_dates(str(date.today() - timedelta(days=7)), str(date.today() - timedelta(days=14))) or 0
         prev_Average_Sales = prev_Total_Revenue / prev_Total_Bills if prev_Total_Bills > 0 else 0
         
         # Get current Week's report
@@ -122,8 +122,8 @@ class Report_Window(QWidget):
             daily_revenue = self.bill_controller.get_revenue_between_dates(str(day), str(day))
             Total_Revenue_per_day.append(daily_revenue)
         
-        Total_Revenue = self.bill_controller.get_revenue_between_dates(str(date.today() - timedelta(days=7)), str(date.today()))
-        Total_Bills = self.bill_controller.count_bills_between_dates(str(date.today() - timedelta(days=7)), str(date.today()))
+        Total_Revenue = self.bill_controller.get_revenue_between_dates(str(date.today() - timedelta(days=7)), str(date.today())) or 0
+        Total_Bills = self.bill_controller.count_bills_between_dates(str(date.today() - timedelta(days=7)), str(date.today())) or 0
         Top_Sellers = self.bill_controller.get_top_items(str(date.today() - timedelta(days=7)), str(date.today()))
         Average_Sales = Total_Revenue / Total_Bills if Total_Bills > 0 else 0 
         
@@ -137,13 +137,13 @@ class Report_Window(QWidget):
     
     def get_monthly_report(self):
         # Get previous month's report for comparison
-        prev_Total_Revenue = self.bill_controller.get_revenue_between_dates(str(date.today() - timedelta(days=30)), str(date.today() - timedelta(days=60)))
-        prev_Total_Bills = self.bill_controller.count_bills_between_dates(str(date.today() - timedelta(days=30)), str(date.today() - timedelta(days=60)))
+        prev_Total_Revenue = self.bill_controller.get_revenue_between_dates(str(date.today() - timedelta(days=30)), str(date.today() - timedelta(days=60))) or 0
+        prev_Total_Bills = self.bill_controller.count_bills_between_dates(str(date.today() - timedelta(days=30)), str(date.today() - timedelta(days=60))) or 0
         prev_Average_Sales = prev_Total_Revenue / prev_Total_Bills if prev_Total_Bills > 0 else 0
         
         # Get current month's report
-        Total_Revenue = self.bill_controller.get_revenue_between_dates(str(date.today() - timedelta(days=30)), str(date.today()))
-        Total_Bills = self.bill_controller.count_bills_between_dates(str(date.today() - timedelta(days=30)), str(date.today()))
+        Total_Revenue = self.bill_controller.get_revenue_between_dates(str(date.today() - timedelta(days=30)), str(date.today())) or 0
+        Total_Bills = self.bill_controller.count_bills_between_dates(str(date.today() - timedelta(days=30)), str(date.today())) or 0
         Top_Sellers = self.bill_controller.get_top_items(str(date.today() - timedelta(days=30)), str(date.today()))
         Average_Sales = Total_Revenue / Total_Bills if Total_Bills > 0 else 0
         

@@ -2,15 +2,18 @@ from PyQt6.QtWidgets import (
     QMainWindow, QWidget, QHBoxLayout, QGridLayout, 
     QVBoxLayout, QPushButton, QStackedWidget, QLabel,
 )
+from PyQt6.QtCore import Qt
 from gui.inventory.inventory_page import Inventory_Page
 from gui.bills.billing_page import Billing_Window
 from gui.reports.reportwindow import Report_Window
+from gui.settings.settings_page import Settings_Page
 
 class MainWindow(QMainWindow):
-    def __init__(self, inventory, bill_controller):
+    def __init__(self, inventory, bill_controller, settings_manager):
         super().__init__()
         self.inventory = inventory
         self.bill_controller = bill_controller
+        self.settings_manager = settings_manager
         self._build_ui()
         self._connect_signals()
 
@@ -33,6 +36,8 @@ class MainWindow(QMainWindow):
         sidebar.setFixedWidth(200)
         
         sidebar_layout = QVBoxLayout(sidebar)
+        sidebar_layout.setContentsMargins(10, 10, 10, 10)
+        sidebar_layout.setSpacing(10)
         
         self.Dashboard_button = QPushButton("Dashboard")
         self.Inventory_button = QPushButton("Inventory")
@@ -42,10 +47,14 @@ class MainWindow(QMainWindow):
         self.Logout_buton = QPushButton("Logout")
         
         self.Main_label = QLabel("Main")
+        self.Main_label.setObjectName("sectionTitle")
         self.Reports_label = QLabel("Reports")
+        self.Reports_label.setObjectName("sectionTitle")
         self.Additional_label = QLabel("Additionals")
+        self.Additional_label.setObjectName("sectionTitle")
         
         self.seperating_line = QLabel("───────────────────────────────────────────")
+        self.seperating_line.setObjectName("dividerLine")
         
         sidebar_layout.addWidget(self.Main_label)
         sidebar_layout.addWidget(self.Dashboard_button)
@@ -53,6 +62,7 @@ class MainWindow(QMainWindow):
         sidebar_layout.addWidget(self.Billing_button)
         sidebar_layout.addWidget(self.Reports_label)
         sidebar_layout.addWidget(self.Report_button)
+        sidebar_layout.addStretch()
         sidebar_layout.addWidget(self.seperating_line)
         sidebar_layout.addWidget(self.Additional_label)
         sidebar_layout.addWidget(self.settings_button)
@@ -64,9 +74,9 @@ class MainWindow(QMainWindow):
         
         self.stacked_widget = QStackedWidget()
         
-        p1 = QWidget()
-        p1_layout = QVBoxLayout(p1)
-        p1_layout.addWidget(QLabel("Welcome to the Dashboard"))
+        self.p1 = QWidget()
+        p1_layout = QVBoxLayout(self.p1)
+        p1_layout.addWidget(QLabel("WORK IN PROGRESS"))
         
         self.p2 = Inventory_Page(self.inventory)
         
@@ -74,15 +84,16 @@ class MainWindow(QMainWindow):
                 
         self.p4 = Report_Window(self.inventory, self.bill_controller)
                 
-        p5 = QWidget()
-        p5_layout = QVBoxLayout(p5)
-        p5_layout.addWidget(QLabel("All settings are Here."))
+        self.p5 = Settings_Page(self.settings_manager)
+        """QWidget()
+        p5_layout = QVBoxLayout(self.p5)
+        p5_layout.addWidget(QLabel("WORK IN PROGRESS"))"""
         
-        self.stacked_widget.addWidget(p1)
+        self.stacked_widget.addWidget(self.p1)
         self.stacked_widget.addWidget(self.p2)
         self.stacked_widget.addWidget(self.p3)
         self.stacked_widget.addWidget(self.p4)
-        self.stacked_widget.addWidget(p5)
+        self.stacked_widget.addWidget(self.p5)
         
         self.main_parent_layout.addWidget(self.stacked_widget)
     

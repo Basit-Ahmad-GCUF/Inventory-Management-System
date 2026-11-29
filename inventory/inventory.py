@@ -4,7 +4,6 @@ class Inventory:
     
     def __init__(self, database):
         self.db = database
-        pass
         
     def add_item(self, item_id, name, cost, quantity, description, entry_date, expiry_date):
         query = """

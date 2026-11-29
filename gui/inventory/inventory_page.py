@@ -27,10 +27,7 @@ class Inventory_Page(QWidget):
         # Top Text Headers.
         
         self.Top_label = QLabel("Inventory Management")
-        font = self.Top_label.font()
-        font.setPointSize(20)
-        font.setBold(True)
-        self.Top_label.setFont(font)
+        self.Top_label.setObjectName("pageTitle")
         
         # Top Tool Bar.
         self.top_tool_bar = QWidget()
@@ -69,7 +66,7 @@ class Inventory_Page(QWidget):
         
     def set_model(self):
             self.Item_model = QStandardItemModel()
-            self.Item_model.setHorizontalHeaderLabels(["ID", "Name", "Cost", "Quantity", "Description", "Entry Date", "Expirey Date"])
+            self.Item_model.setHorizontalHeaderLabels(["ID", "Name", "Cost", "Quantity", "Description", "Entry Date", "Expiry Date"])
             
             # Adding Items to Table
             items = self.inventory.get_all_items()
@@ -100,7 +97,7 @@ class Inventory_Page(QWidget):
             header.setSectionResizeMode(5, QHeaderView.ResizeMode.ResizeToContents)
             header.setSectionResizeMode(6, QHeaderView.ResizeMode.ResizeToContents)
         
-    def add_item_to_table(self, id, name, cost, quantity, description, entry_date, expirey_date):
+    def add_item_to_table(self, id, name, cost, quantity, description, entry_date, expiry_date):
         row = [
             QStandardItem(str(id)),
             QStandardItem(str(name)),
@@ -108,7 +105,7 @@ class Inventory_Page(QWidget):
             QStandardItem(str(quantity)),  # Converts int to str
             QStandardItem(str(description)),
             QStandardItem(str(entry_date)),
-            QStandardItem(str(expirey_date))
+            QStandardItem(str(expiry_date))
         ]
         self.Item_model.appendRow(row)
         

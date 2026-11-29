@@ -32,14 +32,13 @@ class Billing_Window(QWidget):
         Left_panel = QWidget()
         Left_panel.setFixedWidth(200)
         Left_layout = QVBoxLayout(Left_panel)
+        Left_layout.setContentsMargins(10, 10, 10, 10)
+        Left_layout.setSpacing(10)
         Right_panel = QWidget()
         Right_layout = QVBoxLayout(Right_panel)
         
         self.Top_label = QLabel("Create Bills")
-        font = self.Top_label.font()
-        font.setPointSize(20)
-        font.setBold(True)
-        self.Top_label.setFont(font)
+        self.Top_label.setObjectName("pageTitle")
         
         self.Search_by_id_label = QLabel("Search by ID:")
         
@@ -79,6 +78,7 @@ class Billing_Window(QWidget):
         Left_layout.addWidget(self.Get_name_to_search)
         Left_layout.addWidget(self.Has_discount_cb)
         Left_layout.addWidget(self.Get_discount_on_bill)
+        Left_layout.addStretch()
         Left_layout.addWidget(self.seperating_line)
         Left_layout.addWidget(self.Get_Cutomer_name_label)
         Left_layout.addWidget(self.Get_Cutomer_name)

@@ -34,13 +34,13 @@ class Add_Item(QDialog):
         self.get_quantity = QSpinBox()
         self.get_quantity.setMaximum(999999)
         self.get_description = QLineEdit()
-        self.get_expirey = QDateEdit()
-        self.get_expirey.setEnabled(False)
+        self.get_expiry = QDateEdit()
+        self.get_expiry.setEnabled(False)
         
-        # Expirey Checkbox
-        self.expiry_cb = QCheckBox("Has A Expirey")
+        # Expiry Checkbox
+        self.expiry_cb = QCheckBox("Has An Expiry")
         self.expiry_cb.setCheckState(Qt.CheckState.Unchecked)
-        self.expiry_cb.toggled.connect(self.get_expirey.setEnabled)
+        self.expiry_cb.toggled.connect(self.get_expiry.setEnabled)
         
         self.get_id.setPlaceholderText("Enter Item ID")
         self.get_name.setPlaceholderText("Enter Item Name")
@@ -53,7 +53,7 @@ class Add_Item(QDialog):
         form_layout.addRow("Quantity*", self.get_quantity)
         form_layout.addRow("Description", self.get_description)
         form_layout.addRow("", self.expiry_cb)
-        form_layout.addRow("Expiry Date", self.get_expirey)
+        form_layout.addRow("Expiry Date", self.get_expiry)
         
         # OK Button
         self.button_box = QDialogButtonBox(
@@ -82,7 +82,7 @@ class Add_Item(QDialog):
     
     def get_item_data(self):
         if self.expiry_cb == Qt.CheckState.Checked:
-            expiry = self.get_expirey.date().toString()
+            expiry = self.get_expiry.date().toString()
         else:
             expiry = "No Expiry"
         return {
