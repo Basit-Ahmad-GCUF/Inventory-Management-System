@@ -64,7 +64,7 @@ Inventory Management/
 ## 🖼️ Image
 
 <img width="959" height="481" alt="image" src="https://github.com/user-attachments/assets/367bf624-641c-4ae1-8b23-c10b6de13123" />
-<img width="945" height="483" alt="image" src="https://github.com/user-attachments/assets/c3aa10ca-9a9d-4d7e-88dc-8dd1ad4457c3" />
+<img width="959" height="482" alt="image" src="https://github.com/user-attachments/assets/0dce0c97-882b-4e88-8d9a-89589e0ce9fa" />
 <img width="959" height="481" alt="image" src="https://github.com/user-attachments/assets/8fd34579-0215-42e0-8787-7797945cae19" />
 
 ## ▶️ How to Run
